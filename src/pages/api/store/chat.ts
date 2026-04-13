@@ -55,8 +55,8 @@ Sobre a Lado Cristao:
 - Email: contato@ladocristao.com.br
 
 Dados da empresa:
-- CNPJ: (a definir)
-- Razao Social: (a definir)
+- CNPJ: 53.768.405/0001-30 (53768405000130)
+- Razao Social: TESS QUADROS LTDA
 - Sede: Santa Catarina
 
 Regras:

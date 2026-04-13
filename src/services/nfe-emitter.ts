@@ -268,7 +268,7 @@ export async function emitirNFe(orderData: {
   const dhEmi = `${brt.getUTCFullYear()}-${pad(brt.getUTCMonth() + 1)}-${pad(brt.getUTCDate())}T${pad(brt.getUTCHours())}:${pad(brt.getUTCMinutes())}:${pad(brt.getUTCSeconds())}-03:00`
   const cnpjClean = (config.cnpj || "").replace(/\D/g, "")
   const aamm = dhEmi.substring(2, 4) + dhEmi.substring(5, 7)
-  const serieStr = String(orderData.serie || 3).padStart(3, "0")
+  const serieStr = String(orderData.serie || 6).padStart(3, "0")
   const nNFStr = String(orderData.numero).padStart(9, "0")
   const tpEmis = "1"
   // Chave sem DV: UF + AAMM + CNPJ + mod + serie + nNF + tpEmis + cNF
@@ -375,7 +375,7 @@ export async function emitirNFe(orderData: {
   <infNFe versao="4.00" Id="NFe${chaveAcesso}">
     <ide>
       <cUF>${cUF}</cUF><cNF>${cNF}</cNF><natOp>${config.natureza_operacao || "Venda de mercadoria"}</natOp>
-      <mod>55</mod><serie>${orderData.serie || config.serie_nfe || "3"}</serie><nNF>${orderData.numero}</nNF>
+      <mod>55</mod><serie>${orderData.serie || config.serie_nfe || "6"}</serie><nNF>${orderData.numero}</nNF>
       <dhEmi>${dhEmi}</dhEmi><tpNF>1</tpNF>
       <idDest>${orderData.cliente.endereco.uf === (config.uf || NFE_UF) ? "1" : "2"}</idDest>
       <cMunFG>${config.codigo_municipio || "4205902"}</cMunFG>
